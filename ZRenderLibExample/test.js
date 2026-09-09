@@ -154,7 +154,7 @@ function getCombinations(array) {
     return results
 }
 function combine(array, length, start, current, results) {
-    if (current.length === length) {
+    if (current.length == length) {
         results.push([...current])
         return
     }
