@@ -1,6 +1,6 @@
 {
     "name": "ZRenderLib",
-    "description": "Utility module for rendering. Supports 1.8.9, 1.21.x, and 26.x.",
+    "description": "Utility module for rendering.",
     "author": "Zephy (Nvidia2080Ti)",
     "requires": [
         "ZCore"

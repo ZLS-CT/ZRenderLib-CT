@@ -82,6 +82,21 @@ export const YELLOW = ZRenderUtils.YELLOW
 export const WHITE = ZRenderUtils.WHITE
 export const getRGBAColorList0_1 = (color) => ZRenderUtils.RenderColor.fromLongRGBA(color).getRGBA()
 export const getRGBAColorList255 = (color) => ZRenderUtils.RenderColor.fromLongRGBA(color).getIntComponentsRGBA()
+const clampByte = (v) => {
+    const n = v | 0
+    return n < 0 ? 0 : (n > 255 ? 255 : n)
+}
+const toColorLong = (color) => {
+    if (typeof color === "number") return color
+    if (color != null) {
+        if (color.length >= 3) {
+            return (((clampByte(color[0]) << 24) | (clampByte(color[1]) << 16) | (clampByte(color[2]) << 8) | clampByte(color.length > 3 && color[3] != null ? color[3] : 255)) >>> 0)
+        }
+        if (typeof color.getLong === "function") return color.getLong()
+    }
+    return color
+}
+
 export const getRGBAColor = (r, g, b, a = 255) => new ZRenderUtils.RenderColor(r, g, b, a)
 export const getARGBColor = (a, r, g, b) => new ZRenderUtils.RenderColor(r, g, b, a)
 export const getRGBAColorFromHex = (hex) => ZRenderUtils.RenderColor.fromHex(hex)
@@ -124,7 +139,7 @@ export const drawWorldStringRGBA = (text, x, y, z, r = 255, g = 255, b = 255, a 
 }
 export const drawWorldString = (text, x, y, z, color = WHITE, scale = 1, renderBackground = false, centered = false, textShadow = true, disableDepth = false, maxWidth = 512) => {
     if (!text) return
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawString(text, x, y, z, color, scale, renderBackground, centered, textShadow, disableDepth, maxWidth)
 }
 export const drawWorldTextRGBA = (text, x, y, z, r = 255, g = 255, b = 255, a = 255, scale = 1, renderBackground = false, centered = false, textShadow = true, disableDepth = false, maxWidth = 512) => {
@@ -133,189 +148,189 @@ export const drawWorldTextRGBA = (text, x, y, z, r = 255, g = 255, b = 255, a = 
 }
 export const drawWorldText = (text, x, y, z, color = WHITE, scale = 1, renderBackground = false, centered = false, textShadow = true, disableDepth = false, maxWidth = 512) => {
     if (!text) return
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawText(text, x, y, z, color, scale, renderBackground, centered, textShadow, disableDepth, maxWidth)
 }
 export const drawWorldLineRGBA = (startX, startY, startZ, endX, endY, endZ, r = 255, g = 255, b = 255, a = 255, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawLineRGBA(startX, startY, startZ, endX, endY, endZ, r, g, b, a, disableDepth, lineThickness)
 }
 export const drawWorldLine = (startX, startY, startZ, endX, endY, endZ, color = WHITE, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawLine(startX, startY, startZ, endX, endY, endZ, color, disableDepth, lineThickness)
 }
 export const drawSimpleWireframeCubeRGBA = (x, y, z, size = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawSimpleWireframeCubeRGBA(x, y, z, size, r, g, b, a, disableDepth, lineThickness)
 }
 export const drawSimpleWireframeCube = (x, y, z, size = 1, color = WHITE, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleWireframeCube(x, y, z, size, color, disableDepth, lineThickness)
 }
 export const drawWireframeBoxRGBA = (x, y, z, width = 1, height = 1, depth = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawWireframeBoxRGBA(x, y, z, width, height, depth, r, g, b, a, disableDepth, lineThickness)
 }
 export const drawWireframeBox = (x, y, z, width = 1, height = 1, depth = 1, color = WHITE, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawWireframeBox(x, y, z, width, height, depth, color, disableDepth, lineThickness)
 }
 export const drawSimpleSolidCubeRGBA = (x, y, z, size = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false) => {
     ZWorldRenderer.drawSimpleSolidCubeRGBA(x, y, z, size, r, g, b, a, disableDepth)
 }
 export const drawSimpleSolidCube = (x, y, z, size = 1, color = WHITE, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleSolidCube(x, y, z, size, color, disableDepth)
 }
 export const drawSolidBoxRGBA = (x, y, z, width = 1, height = 1, depth = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false) => {
     ZWorldRenderer.drawSolidBoxRGBA(x, y, z, width, height, depth, r, g, b, a, disableDepth)
 }
 export const drawSolidBox = (x, y, z, width = 1, height = 1, depth = 1, color = WHITE, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSolidBox(x, y, z, width, height, depth, color, disableDepth)
 }
 export const drawBoxRGBA = (x, y, z, width = 1, height = 1, depth = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false, wireframe = false, lineThickness = 1) => {
     ZWorldRenderer.drawBoxRGBA(x, y, z, width, height, depth, r, g, b, a, disableDepth, wireframe, lineThickness)
 }
 export const drawBox = (x, y, z, width = 1, height = 1, depth = 1, color = WHITE, disableDepth = false, wireframe = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawBox(x, y, z, width, height, depth, color, disableDepth, wireframe, lineThickness)
 }
 export const drawSimpleSolidSphereRGBA = (x, y, z, radius = 1, r = 255, g = 255, b = 255, a = 255, segments = 32, disableDepth = false) => {
     ZWorldRenderer.drawSimpleSolidSphereRGBA(x, y, z, radius, r, g, b, a, segments, disableDepth)
 }
 export const drawSimpleSolidSphere = (x, y, z, radius = 1, color = WHITE, segments = 32, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleSolidSphere(x, y, z, radius, color, segments, disableDepth)
 }
 export const drawSolidSphereRGBA = (x, y, z, xScale = 1, yScale = 1, zScale = 1, r = 255, g = 255, b = 255, a = 255, segments = 32, disableDepth = false) => {
     ZWorldRenderer.drawSolidSphereRGBA(x, y, z, xScale, yScale, zScale, r, g, b, a, segments, disableDepth)
 }
 export const drawSolidSphere = (x, y, z, xScale = 1, yScale = 1, zScale = 1, color = WHITE, segments = 32, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSolidSphere(x, y, z, xScale, yScale, zScale, color, segments, disableDepth)
 }
 export const drawSimpleWireframeSphereRGBA = (x, y, z, radius = 1, r = 255, g = 255, b = 255, a = 255, segments = 32, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawSimpleWireframeSphereRGBA(x, y, z, radius, r, g, b, a, segments, disableDepth, lineThickness)
 }
 export const drawSimpleWireframeSphere = (x, y, z, radius = 1, color = WHITE, segments = 32, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleWireframeSphere(x, y, z, radius, color, segments, disableDepth, lineThickness)
 }
 export const drawWireframeSphereRGBA = (x, y, z, xRadius = 1, yRadius = 1, zRadius = 1, r = 255, g = 255, b = 255, a = 255, segments = 32, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawWireframeSphereRGBA(x, y, z, xRadius, yRadius, zRadius, r, g, b, a, segments, disableDepth, lineThickness)
 }
 export const drawWireframeSphere = (x, y, z, xRadius = 1, yRadius = 1, zRadius = 1, color = WHITE, segments = 32, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawWireframeSphere(x, y, z, xRadius, yRadius, zRadius, color, segments, disableDepth, lineThickness)
 }
 export const drawSphereRGBA = (x, y, z, xRadius = 1, yRadius = 1, zRadius = 1, r = 255, g = 255, b = 255, a = 255, segments = 32, disableDepth = false, wireframe = false, lineThickness = 1) => {
     ZWorldRenderer.drawSphereRGBA(x, y, z, xRadius, yRadius, zRadius, r, g, b, a, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawSphere = (x, y, z, xRadius = 1, yRadius = 1, zRadius = 1, color = WHITE, segments = 32, disableDepth = false, wireframe = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSphere(x, y, z, xRadius, yRadius, zRadius, color, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawSolidConeRGBA = (x, y, z, radius = 1, height = 1, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false) => {
     ZWorldRenderer.drawSolidConeRGBA(x, y, z, radius, height, r, g, b, a, segments, disableDepth)
 }
 export const drawSolidCone = (x, y, z, radius = 1, height = 1, color = WHITE, segments = 64, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSolidCone(x, y, z, radius, height, color, segments, disableDepth)
 }
 export const drawWireframeConeRGBA = (x, y, z, radius = 1, height = 1, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawWireframeConeRGBA(x, y, z, radius, height, r, g, b, a, segments, disableDepth, lineThickness)
 }
 export const drawWireframeCone = (x, y, z, radius = 1, height = 1, color = WHITE, segments = 64, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawWireframeCone(x, y, z, radius, height, color, segments, disableDepth, lineThickness)
 }
 export const drawConeRGBA = (x, y, z, radius = 1, height = 1, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false, wireframe = false, lineThickness = 1) => {
     ZWorldRenderer.drawConeRGBA(x, y, z, radius, height, r, g, b, a, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawCone = (x, y, z, radius = 1, height = 1, color = WHITE, segments = 64, disableDepth = false, wireframe = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawCone(x, y, z, radius, height, color, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawSimpleSolidCylinderRGBA = (x, y, z, radius = 1, height = 2, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false) => {
     ZWorldRenderer.drawSimpleSolidCylinderRGBA(x, y, z, radius, height, r, g, b, a, segments, disableDepth)
 }
 export const drawSimpleSolidCylinder = (x, y, z, radius = 1, height = 2, color = WHITE, segments = 64, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleSolidCylinder(x, y, z, radius, height, color, segments, disableDepth)
 }
 export const drawSolidCylinderRGBA = (x, y, z, topRadius = 1, bottomRadius = 1, height = 2, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false) => {
     ZWorldRenderer.drawSolidCylinderRGBA(x, y, z, topRadius, bottomRadius, height, r, g, b, a, segments, disableDepth)
 }
 export const drawSolidCylinder = (x, y, z, topRadius = 1, bottomRadius = 1, height = 2, color = WHITE, segments = 64, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSolidCylinder(x, y, z, topRadius, bottomRadius, height, color, segments, disableDepth)
 }
 export const drawSimpleWireframeCylinderRGBA = (x, y, z, radius = 1, height = 2, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawSimpleWireframeCylinderRGBA(x, y, z, radius, height, r, g, b, a, segments, disableDepth, lineThickness)
 }
 export const drawSimpleWireframeCylinder = (x, y, z, radius = 1, height = 2, color = WHITE, segments = 64, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleWireframeCylinder(x, y, z, radius, height, color, segments, disableDepth, lineThickness)
 }
 export const drawWireframeCylinderRGBA = (x, y, z, topRadius = 1, bottomRadius = 1, height = 2, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawWireframeCylinderRGBA(x, y, z, topRadius, bottomRadius, height, r, g, b, a, segments, disableDepth, lineThickness)
 }
 export const drawWireframeCylinder = (x, y, z, topRadius = 1, bottomRadius = 1, height = 2, color = WHITE, segments = 64, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawWireframeCylinder(x, y, z, topRadius, bottomRadius, height, color, segments, disableDepth, lineThickness)
 }
 export const drawSimpleCylinderRGBA = (x, y, z, radius = 1, height = 2, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false, wireframe = false, lineThickness = 1) => {
     ZWorldRenderer.drawSimpleCylinderRGBA(x, y, z, radius, height, r, g, b, a, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawSimpleCylinder = (x, y, z, radius = 1, height = 2, color = WHITE, segments = 64, disableDepth = false, wireframe = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleCylinder(x, y, z, radius, height, color, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawCylinderRGBA = (x, y, z, topRadius = 1, bottomRadius = 1, height = 2, r = 255, g = 255, b = 255, a = 255, segments = 64, disableDepth = false, wireframe = false, lineThickness = 1) => {
     ZWorldRenderer.drawCylinderRGBA(x, y, z, topRadius, bottomRadius, height, r, g, b, a, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawCylinder = (x, y, z, topRadius = 1, bottomRadius = 1, height = 2, color = WHITE, segments = 64, disableDepth = false, wireframe = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawCylinder(x, y, z, topRadius, bottomRadius, height, color, segments, disableDepth, wireframe, lineThickness)
 }
 export const drawSimpleSolidPyramidRGBA = (x, y, z, size = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false) => {
     ZWorldRenderer.drawSimpleSolidPyramidRGBA(x, y, z, size, r, g, b, a, disableDepth)
 }
 export const drawSimpleSolidPyramid = (x, y, z, size = 1, color = WHITE, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleSolidPyramid(x, y, z, size, color, disableDepth)
 }
 export const drawSolidPyramidRGBA = (x, y, z, xScale = 1, yScale = 1, zScale = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false) => {
     ZWorldRenderer.drawSolidPyramidRGBA(x, y, z, xScale, yScale, zScale, r, g, b, a, disableDepth)
 }
 export const drawSolidPyramid = (x, y, z, xScale = 1, yScale = 1, zScale = 1, color = WHITE, disableDepth = false) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSolidPyramid(x, y, z, xScale, yScale, zScale, color, disableDepth)
 }
 export const drawSimpleWireframePyramidRGBA = (x, y, z, size = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawSimpleWireframePyramidRGBA(x, y, z, size, r, g, b, a, disableDepth, lineThickness)
 }
 export const drawSimpleWireframePyramid = (x, y, z, size = 1, color = WHITE, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawSimpleWireframePyramid(x, y, z, size, color, disableDepth, lineThickness)
 }
 export const drawWireframePyramidRGBA = (x, y, z, xScale = 1, yScale = 1, zScale = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawWireframePyramidRGBA(x, y, z, xScale, yScale, zScale, r, g, b, a, disableDepth, lineThickness)
 }
 export const drawWireframePyramid = (x, y, z, xScale = 1, yScale = 1, zScale = 1, color = WHITE, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawWireframePyramid(x, y, z, xScale, yScale, zScale, color, disableDepth, lineThickness)
 }
 export const drawPyramidRGBA = (x, y, z, xScale = 1, yScale = 1, zScale = 1, r = 255, g = 255, b = 255, a = 255, disableDepth = false, wireframe = false, lineThickness = 1) => {
     ZWorldRenderer.drawPyramidRGBA(x, y, z, xScale, yScale, zScale, r, g, b, a, disableDepth, wireframe, lineThickness)
 }
 export const drawPyramid = (x, y, z, xScale = 1, yScale = 1, zScale = 1, color = WHITE, disableDepth = false, wireframe = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawPyramid(x, y, z, xScale, yScale, zScale, color, disableDepth, wireframe, lineThickness)
 }
 export const drawTracerRGBA = (partialTicks, x, y, z, r = 255, g = 255, b = 255, a = 255, disableDepth = false, lineThickness = 1) => {
     ZWorldRenderer.drawTracerRGBA(partialTicks, x, y, z, r, g, b, a, disableDepth, lineThickness)
 }
 export const drawTracer = (partialTicks, x, y, z, color = WHITE, disableDepth = false, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZWorldRenderer.drawTracer(partialTicks, x, y, z, color, disableDepth, lineThickness)
 }
 export const GetEntityInterpolatedPosition = (partialTicks, entity) => {
@@ -396,7 +411,7 @@ export const drawGUIStringWithShadowRGBA = (drawContext, text, x, y, r = 255, g 
 }
 export const drawGUIStringWithShadow = (drawContext, text, x, y, color = WHITE, textScale = 1, renderBackground = false, maxWidth = 512) => {
     if (!text) return
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawStringWithShadow(drawContext, text, x, y, color, textScale, renderBackground, maxWidth)
 }
 export const drawGUIStringRGBA = (drawContext, text, x, y, r = 255, g = 255, b = 255, a = 255, textScale = 1, renderBackground = false, textShadow = true, maxWidth = 512) => {
@@ -405,7 +420,7 @@ export const drawGUIStringRGBA = (drawContext, text, x, y, r = 255, g = 255, b =
 }
 export const drawGUIString = (drawContext, text, x, y, color = WHITE, textScale = 1, renderBackground = false, textShadow = true, maxWidth = 512) => {
     if (!text) return
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawString(drawContext, text, x, y, color, textScale, renderBackground, textShadow, maxWidth)
 }
 export const drawGUITextWithShadowRGBA = (drawContext, text, x, y, r = 255, g = 255, b = 255, a = 255, textScale = 1, renderBackground = false, maxWidth = 512) => {
@@ -414,7 +429,7 @@ export const drawGUITextWithShadowRGBA = (drawContext, text, x, y, r = 255, g = 
 }
 export const drawGUITextWithShadow = (drawContext, text, x, y, color = WHITE, textScale = 1, renderBackground = false, maxWidth = 512) => {
     if (!text) return
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawTextWithShadow(drawContext, text, x, y, color, textScale, renderBackground, maxWidth)
 }
 export const drawGUITextRGBA = (drawContext, text, x, y, r = 255, g = 255, b = 255, a = 255, textScale = 1, renderBackground = false, textShadow = true, maxWidth = 512) => {
@@ -423,64 +438,64 @@ export const drawGUITextRGBA = (drawContext, text, x, y, r = 255, g = 255, b = 2
 }
 export const drawGUIText = (drawContext, text, x, y, color = WHITE, textScale = 1, renderBackground = false, textShadow = true, maxWidth = 512) => {
     if (!text) return
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawText(drawContext, text, x, y, color, textScale, renderBackground, textShadow, maxWidth)
 }
 export const drawGUILineRGBA = (drawContext, startX, startY, endX, endY, r = 255, g = 255, b = 255, a = 255, lineThickness = 1) => {
     ZGUIRenderer.drawLineRGBA(drawContext, startX, startY, endX, endY, r, g, b, a, lineThickness)
 }
 export const drawGUILine = (drawContext, startX, startY, endX, endY, color = WHITE, lineThickness = 1) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawLine(drawContext, startX, startY, endX, endY, color, lineThickness)
 }
 export const drawSquareRGBA = (drawContext, x, y, size, r = 255, g = 255, b = 255, a = 255) => {
     ZGUIRenderer.drawSquareRGBA(drawContext, x, y, size, r, g, b, a)
 }
 export const drawSquare = (drawContext, x, y, size, color = WHITE) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawSquare(drawContext, x, y, size, color)
 }
 export const drawRectRGBA = (drawContext, x, y, width, height, r = 255, g = 255, b = 255, a = 255) => {
     ZGUIRenderer.drawRectRGBA(drawContext, x, y, width, height, r, g, b, a)
 }
 export const drawRect = (drawContext, x, y, width, height, color = WHITE) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawRect(drawContext, x, y, width, height, color)
 }
 export const drawRoundedRectRGBA = (drawContext, x, y, width, height, radius, r = 255, g = 255, b = 255, a = 255, flatCorners = FlattenRoundedRectCorner.NONE, segments = 0) => {
     ZGUIRenderer.drawRoundedRectRGBA(drawContext, x, y, width, height, radius, r, g, b, a, flatCorners, segments)
 }
 export const drawRoundedRect = (drawContext, x, y, width, height, radius, color = WHITE, flatCorners = FlattenRoundedRectCorner.NONE, segments = 0) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawRoundedRect(drawContext, x, y, width, height, radius, color, flatCorners, segments)
 }
 export const drawSimpleGradientRGBA = (drawContext, x, y, width, height, startRed = 255, startGreen = 255, startBlue = 255, startAlpha = 255, endRed = 0, endGreen = 0, endBlue = 0, endAlpha = 255, direction = GradientDirection.TOP_LEFT_TO_BOTTOM_RIGHT) => {
     ZGUIRenderer.drawSimpleGradientRGBA(drawContext, x, y, width, height, startRed, startGreen, startBlue, startAlpha, endRed, endGreen, endBlue, endAlpha, direction)
 }
 export const drawSimpleGradient = (drawContext, x, y, width, height, startColor = WHITE, endColor = BLACK, direction = GradientDirection.TOP_LEFT_TO_BOTTOM_RIGHT) => {
-    if (startColor instanceof Array) startColor = getRGBAColor(...startColor).getLong()
-    if (endColor instanceof Array) endColor = getRGBAColor(...endColor).getLong()
+    startColor = toColorLong(startColor)
+    endColor = toColorLong(endColor)
     ZGUIRenderer.drawSimpleGradient(drawContext, x, y, width, height, startColor, endColor, direction)
 }
 export const drawGradient = (drawContext, x, y, width, height, topLeftColor = WHITE, topRightColor = WHITE, bottomLeftColor = BLACK, bottomRightColor = BLACK, direction = GradientDirection.TOP_LEFT_TO_BOTTOM_RIGHT) => {
-    if (topLeftColor instanceof Array) topLeftColor = getRGBAColor(...topLeftColor).getLong()
-    if (topRightColor instanceof Array) topRightColor = getRGBAColor(...topRightColor).getLong()
-    if (bottomLeftColor instanceof Array) bottomLeftColor = getRGBAColor(...bottomLeftColor).getLong()
-    if (bottomRightColor instanceof Array) bottomRightColor = getRGBAColor(...bottomRightColor).getLong()
+    topLeftColor = toColorLong(topLeftColor)
+    topRightColor = toColorLong(topRightColor)
+    bottomLeftColor = toColorLong(bottomLeftColor)
+    bottomRightColor = toColorLong(bottomRightColor)
     ZGUIRenderer.drawGradient(drawContext, x, y, width, height, topLeftColor, topRightColor, bottomLeftColor, bottomRightColor, direction)
 }
 export const drawSimpleCircleRGBA = (drawContext, x, y, radius = 1, r = 255, g = 255, b = 255, a = 255, edges = 32) => {
     ZGUIRenderer.drawSimpleCircleRGBA(drawContext, x, y, radius, r, g, b, a, edges)
 }
 export const drawSimpleCircle = (drawContext, x, y, radius = 1, color = WHITE, edges = 32) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawSimpleCircle(drawContext, x, y, radius, color, edges)
 }
 export const drawCircleRGBA = (drawContext, x, y, xScale = 1, yScale = 1, r = 255, g = 255, b = 255, a = 255, edges = 32, rotationDegrees = 0, xRotationOffset = 0, yRotationOffset = 0) => {
     ZGUIRenderer.drawCircleRGBA(drawContext, x, y, xScale, yScale, r, g, b, a, edges, rotationDegrees, xRotationOffset, yRotationOffset)
 }
 export const drawCircle = (drawContext, x, y, xScale = 1, yScale = 1, color = WHITE, edges = 32, rotationDegrees = 0, xRotationOffset = 0, yRotationOffset = 0) => {
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawCircle(drawContext, x, y, xScale, yScale, color, edges, rotationDegrees, xRotationOffset, yRotationOffset)
 }
 export const drawImageRGBA = (drawContext, image, x, y, width = null, height = null, r = 255, g = 255, b = 255, a = 255) => {
@@ -489,7 +504,7 @@ export const drawImageRGBA = (drawContext, image, x, y, width = null, height = n
 }
 export const drawImage = (drawContext, image, x, y, width = null, height = null, color = WHITE) => {
     if (image == null) return
-    if (color instanceof Array) color = getRGBAColor(...color).getLong()
+    color = toColorLong(color)
     ZGUIRenderer.drawImage(drawContext, image, x, y, width, height, color)
 }
 export const loadImageFromFile = (filePath) => {
