@@ -1,8 +1,7 @@
 import * as ZRenderLib from "../ZRenderLib/index"
 import * as ZCore from "../ZCore"
 
-const renderWorldTriggerName = (ZCore.isLegacy) ? "renderWorld" : "postRenderWorld"
-register(renderWorldTriggerName, (partialTicks) => {
+register("postRenderWorld", (partialTicks) => {
     // const x = ZPlayer.getX()
     // const y = ZPlayer.getY()
     // const z = ZPlayer.getZ()
@@ -155,7 +154,7 @@ function getCombinations(array) {
 }
 function combine(array, length, start, current, results) {
     if (current.length == length) {
-        results.push([...current])
+        results.push(current.reduce((flags, corner) => flags | corner, 0))
         return
     }
     for (let i = start; i < array.length; i++) {
@@ -167,10 +166,8 @@ function combine(array, length, start, current, results) {
 
 const ctImage = ZRenderLib.loadImageFromFile(`${ZCore.modulesFolderPath}/ZRenderLibExample/assets/ct.png`)
 const logoImage = ZRenderLib.loadImageFromFile(`${ZCore.modulesFolderPath}/ZRenderLibExample/assets/logo.png`)
-const logoImage2 = ZRenderLib.loadCTImage(Image.fromFile(`${ZCore.modulesFolderPath}/ZRenderLibExample/assets/logo.png`))
-const renderHudTriggerName = (ZCore.isLegacy) ? "RenderOverlay" : "RenderHudOverlay"
-register(renderHudTriggerName, (drawContext, event) => {
-    [drawContext, event, partialTicks] = ZRenderLib.FixGUIRenderValues(drawContext, event)
+const logoImage2 = ZRenderLib.loadZImage(Image.fromFile(`${ZCore.modulesFolderPath}/ZRenderLibExample/assets/logo.png`))
+register("RenderHudOverlay", (drawContext, partialTicks) => {
     // ChatLib.chat(`Draw Context: ${drawContext}, Event: ${event}, Partial Ticks: ${partialTicks}`)
 
     // 10809, 12105, 12108, 12110
@@ -179,23 +176,23 @@ register(renderHudTriggerName, (drawContext, event) => {
     const stringX = 5
     const stringY = 5
     const stringHeight = 12
-    ZRenderLib.drawGUIStringWithShadowRGBA(drawContext, "String 1", stringX, stringY + (0 * stringHeight), ...stringColorRGBA, 1, false, 512, 0)
-    ZRenderLib.drawGUIStringWithShadow(drawContext, "String 2", stringX, stringY + (1 * stringHeight), stringColor, 1, false, 512, 0)
-    ZRenderLib.drawGUIStringRGBA(drawContext, "String 3", stringX, stringY + (2 * stringHeight), ...stringColorRGBA, 1, false, false, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 4", stringX, stringY + (3 * stringHeight), stringColor, 1, false, false, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 5", stringX, stringY + (4 * stringHeight), stringColor, 1, false, true, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 6", stringX, stringY + (5 * stringHeight), stringColor, 1, true, false, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 7", stringX, stringY + (6 * stringHeight), stringColor, 1, true, true, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 8", stringX, stringY + (7 * stringHeight), stringColor, 2, true, false, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 9", stringX, stringY + (8.5 * stringHeight), stringColor, 3, true, true, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 10", stringX, stringY + (11 * stringHeight), stringColor, 4, true, false, 512, 0)
-    ZRenderLib.drawGUIString(drawContext, "String 11", stringX, stringY + (14 * stringHeight), stringColor, 5, true, true, 512, 0)
+    ZRenderLib.drawGUIStringWithShadowRGBA(drawContext, "String 1", stringX, stringY + (0 * stringHeight), ...stringColorRGBA, 1, false, 512)
+    ZRenderLib.drawGUIStringWithShadow(drawContext, "String 2", stringX, stringY + (1 * stringHeight), stringColor, 1, false, 512)
+    ZRenderLib.drawGUIStringRGBA(drawContext, "String 3", stringX, stringY + (2 * stringHeight), ...stringColorRGBA, 1, false, false, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 4", stringX, stringY + (3 * stringHeight), stringColor, 1, false, false, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 5", stringX, stringY + (4 * stringHeight), stringColor, 1, false, true, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 6", stringX, stringY + (5 * stringHeight), stringColor, 1, true, false, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 7", stringX, stringY + (6 * stringHeight), stringColor, 1, true, true, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 8", stringX, stringY + (7 * stringHeight), stringColor, 2, true, false, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 9", stringX, stringY + (8.5 * stringHeight), stringColor, 3, true, true, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 10", stringX, stringY + (11 * stringHeight), stringColor, 4, true, false, 512)
+    ZRenderLib.drawGUIString(drawContext, "String 11", stringX, stringY + (14 * stringHeight), stringColor, 5, true, true, 512)
 
     const text = new TextComponent({
         text: "Colored Text",
         color: "#FF00FF",
     }).withText("Wow")
-    ZRenderLib.drawGUIText(drawContext, text, stringX, stringY + (18 * stringHeight), ZRenderLib.BLUE, 1, true, true, 512, 0)
+    ZRenderLib.drawGUIText(drawContext, text, stringX, stringY + (18 * stringHeight), ZRenderLib.BLUE, 1, true, true, 512)
     const ZRenderUtils = ZRenderLib.GetRenderUtils()
     const fontRenderer = ZRenderUtils.getTextRenderer()
     drawContext.text(fontRenderer, text, stringX, stringY + (19 * stringHeight), -1, true)
@@ -206,8 +203,8 @@ register(renderHudTriggerName, (drawContext, event) => {
     const lineX = 50
     const lineY = 5
     const lineSize = 25
-    ZRenderLib.drawGUILineRGBA(drawContext, lineX, lineY, lineX + lineSize, lineY + lineSize, ...lineColorRGBA, 1, 0)
-    ZRenderLib.drawGUILine(drawContext, lineX, lineY + lineSize, lineX + lineSize, lineY + lineSize + lineSize, lineColor, 1, 0)
+    ZRenderLib.drawGUILineRGBA(drawContext, lineX, lineY, lineX + lineSize, lineY + lineSize, ...lineColorRGBA, 1)
+    ZRenderLib.drawGUILine(drawContext, lineX, lineY + lineSize, lineX + lineSize, lineY + lineSize + lineSize, lineColor, 1)
 
     // 10809, 12105, 12108, 12110
     const squareColor = 0xFF0000FF
@@ -216,10 +213,10 @@ register(renderHudTriggerName, (drawContext, event) => {
     const squareY = 5
     const squareSizeX = 25
     const squareSizeY = 10
-    ZRenderLib.drawSquareRGBA(drawContext, squareX, squareY, squareSizeX, ...squareColorRGBA, 0)
-    ZRenderLib.drawSquare(drawContext, squareX, squareY + 30, squareSizeX, squareColor, 0)
-    ZRenderLib.drawRectRGBA(drawContext, squareX, squareY + 60, squareSizeX, squareSizeY, ...squareColorRGBA, 0)
-    ZRenderLib.drawRect(drawContext, squareX, squareY + 75, squareSizeX, squareSizeY, squareColor, 0)
+    ZRenderLib.drawSquareRGBA(drawContext, squareX, squareY, squareSizeX, ...squareColorRGBA)
+    ZRenderLib.drawSquare(drawContext, squareX, squareY + 30, squareSizeX, squareColor)
+    ZRenderLib.drawRectRGBA(drawContext, squareX, squareY + 60, squareSizeX, squareSizeY, ...squareColorRGBA)
+    ZRenderLib.drawRect(drawContext, squareX, squareY + 75, squareSizeX, squareSizeY, squareColor)
 
     // 10809, 12105, 12108, 12110
     const roundedRectColor = 0x00FF00FF
@@ -236,10 +233,10 @@ register(renderHudTriggerName, (drawContext, event) => {
         ZRenderLib.FlattenRoundedRectCorner.BOTTOM_LEFT,
         ZRenderLib.FlattenRoundedRectCorner.BOTTOM_RIGHT,
     ])
-    ZRenderLib.drawRoundedRectRGBA(drawContext, roundedRectX, roundedRectY + (0 * roundedRectSpacing), roundedRectSizeX, roundedRectSizeY, 4, ...roundedRectColorRGBA, [], 16, 0)
-    ZRenderLib.drawRoundedRect(drawContext, roundedRectX, roundedRectY + (1 * roundedRectSpacing), roundedRectSizeX, roundedRectSizeY, 4, roundedRectColor, [], 16, 0)
+    ZRenderLib.drawRoundedRectRGBA(drawContext, roundedRectX, roundedRectY + (0 * roundedRectSpacing), roundedRectSizeX, roundedRectSizeY, 4, ...roundedRectColorRGBA, ZRenderLib.FlattenRoundedRectCorner.NONE, 16)
+    ZRenderLib.drawRoundedRect(drawContext, roundedRectX, roundedRectY + (1 * roundedRectSpacing), roundedRectSizeX, roundedRectSizeY, 4, roundedRectColor, ZRenderLib.FlattenRoundedRectCorner.NONE, 16)
     combinations.forEach((combination, index) => {
-        ZRenderLib.drawRoundedRectRGBA(drawContext, roundedRectX, roundedRectY + ((index + 2) * roundedRectSpacing), roundedRectSizeX, roundedRectSizeY, 4, ...roundedRectColorRGBA, combination, 16, 0)
+        ZRenderLib.drawRoundedRectRGBA(drawContext, roundedRectX, roundedRectY + ((index + 2) * roundedRectSpacing), roundedRectSizeX, roundedRectSizeY, 4, ...roundedRectColorRGBA, combination, 16)
     })
 
     // 10809, 12105, 12108, 12110
@@ -271,18 +268,18 @@ register(renderHudTriggerName, (drawContext, event) => {
     const circleRadiusY = 15
     const circlePadding = 5
     const circleSpacing = circlePadding + (circleRadiusX * 2)
-    ZRenderLib.drawSimpleCircleRGBA(drawContext, circleX, circleY + (0 * circleSpacing), circleRadiusX, ...circleColorRGBA, 64, 0)
-    ZRenderLib.drawSimpleCircle(drawContext, circleX, circleY + (1 * circleSpacing), circleRadiusX, circleColor, 24, 0)
-    ZRenderLib.drawCircleRGBA(drawContext, circleX, circleY + (2 * circleSpacing), circleRadiusX, circleRadiusY, ...circleColorRGBA, 32, 0, 0, 0, 0)
-    ZRenderLib.drawCircle(drawContext, circleX, circleY + (3 * circleSpacing), circleRadiusX, circleRadiusY, circleColor, 32, 0, 0, 0, 0)
-    ZRenderLib.drawCircle(drawContext, circleX, circleY + (4 * circleSpacing), circleRadiusX, circleRadiusX, circleColor, 4, 45, 0, 0, 0)
-    ZRenderLib.drawCircle(drawContext, circleX, circleY + (5 * circleSpacing), circleRadiusX, circleRadiusX, circleColor, 3, 60, 0, 0, 0)
-    ZRenderLib.drawCircle(drawContext, circleX, circleY + (6 * circleSpacing), circleRadiusX, circleRadiusX, circleColor, 6, 45, 0, 0, 0)
+    ZRenderLib.drawSimpleCircleRGBA(drawContext, circleX, circleY + (0 * circleSpacing), circleRadiusX, ...circleColorRGBA, 64)
+    ZRenderLib.drawSimpleCircle(drawContext, circleX, circleY + (1 * circleSpacing), circleRadiusX, circleColor, 24)
+    ZRenderLib.drawCircleRGBA(drawContext, circleX, circleY + (2 * circleSpacing), circleRadiusX, circleRadiusY, ...circleColorRGBA, 32, 0, 0, 0)
+    ZRenderLib.drawCircle(drawContext, circleX, circleY + (3 * circleSpacing), circleRadiusX, circleRadiusY, circleColor, 32, 0, 0, 0)
+    ZRenderLib.drawCircle(drawContext, circleX, circleY + (4 * circleSpacing), circleRadiusX, circleRadiusX, circleColor, 4, 45, 0, 0)
+    ZRenderLib.drawCircle(drawContext, circleX, circleY + (5 * circleSpacing), circleRadiusX, circleRadiusX, circleColor, 3, 60, 0, 0)
+    ZRenderLib.drawCircle(drawContext, circleX, circleY + (6 * circleSpacing), circleRadiusX, circleRadiusX, circleColor, 6, 45, 0, 0)
 
     // 10809, 12105, 12108, 12110
     const imageX = 350
-    ZRenderLib.drawImage(drawContext, ctImage, imageX, 5 + 0, 200, 200, 0xFFFFFFFF, 0)
-    ZRenderLib.drawImage(drawContext, logoImage, imageX, 5 + 200 + 5, 64, 64, 0xFFFFFFFF, 0)
-    ZRenderLib.drawImage(drawContext, logoImage, imageX, 5 + 200 + 5 + 64 + 5, 64, 64, 0xFF0000FF, 0)
-    ZRenderLib.drawImage(drawContext, logoImage2, imageX, 5 + 200 + 5 + 64 + 5 + 64 + 5, 64, 64, 0x00FF00FF, 0)
+    ZRenderLib.drawImage(drawContext, ctImage, imageX, 5 + 0, 200, 200, 0xFFFFFFFF)
+    ZRenderLib.drawImage(drawContext, logoImage, imageX, 5 + 200 + 5, 64, 64, 0xFFFFFFFF)
+    ZRenderLib.drawImage(drawContext, logoImage, imageX, 5 + 200 + 5 + 64 + 5, 64, 64, 0xFF0000FF)
+    ZRenderLib.drawImage(drawContext, logoImage2, imageX, 5 + 200 + 5 + 64 + 5 + 64 + 5, 64, 64, 0x00FF00FF)
 })
