@@ -131,6 +131,18 @@ export const enableScissor = (drawContext, x, y, width, height) => {
 export const disableScissor = (drawContext) => {
     ZRenderUtils.disableScissor(drawContext)
 }
+export const pushMatrix = () => {
+    ZRenderUtils.pushMatrix(ZRenderUtils.INSTANCE.getMatrixStack())
+}
+export const popMatrix = () => {
+    ZRenderUtils.popMatrix()
+}
+export const translateMatrix = (x, y) => {
+    ZRenderUtils.translate(x, y, 0)
+}
+export const scaleMatrix = (scaleX, scaleY = scaleX) => {
+    ZRenderUtils.scale(scaleX, scaleY, 1)
+}
 
 // WorldRenderer
 export const drawWorldStringRGBA = (text, x, y, z, r = 255, g = 255, b = 255, a = 255, scale = 1, renderBackground = false, centered = false, textShadow = true, disableDepth = false, maxWidth = 512) => {
