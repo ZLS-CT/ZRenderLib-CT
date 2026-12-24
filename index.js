@@ -348,7 +348,7 @@ export const drawTracer = (partialTicks, x, y, z, color = WHITE, disableDepth = 
     ZWorldRenderer.drawTracer(partialTicks, x, y, z, color, disableDepth, lineThickness)
 }
 export const GetEntityInterpolatedPosition = (partialTicks, entity) => {
-    const renderTicks = Client.getMinecraft().deltaTracker.getGameTimeDeltaPartialTick(true)
+    const renderTicks = Client.getPartialTicks()
     const lastX = entity.getLastX()
     const lastY = entity.getLastY()
     const lastZ = entity.getLastZ()
