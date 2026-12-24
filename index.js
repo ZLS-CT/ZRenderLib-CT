@@ -87,12 +87,12 @@ const clampByte = (v) => {
     return n < 0 ? 0 : (n > 255 ? 255 : n)
 }
 const toColorLong = (color) => {
-    if (typeof color === "number") return color
+    if (typeof color == "number") return color
     if (color != null) {
         if (color.length >= 3) {
             return (((clampByte(color[0]) << 24) | (clampByte(color[1]) << 16) | (clampByte(color[2]) << 8) | clampByte(color.length > 3 && color[3] != null ? color[3] : 255)) >>> 0)
         }
-        if (typeof color.getLong === "function") return color.getLong()
+        if (color.getLong) return color.getLong()
     }
     return color
 }
@@ -119,7 +119,9 @@ export const isVisible = (x, y, z) => {
     return ZRenderUtils.isVisible(x, y, z)
 }
 export const splitText = (text, maxWidth) => {
-    if (typeof text == "string") text = ZRenderUtils.getFormattedTextFromString(text)
+    if (typeof text == "string") {
+        text = ZRenderUtils.getFormattedTextFromString(text)
+    }
     return ZRenderUtils.splitText(text, maxWidth)
 }
 export const enableScaledScissor = (drawContext, x, y, width, height) => {
