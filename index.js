@@ -525,5 +525,5 @@ export const loadImageFromFile = (filePath) => {
     return ZImage.fromFile(filePath)
 }
 export const loadZImage = (image) => {
-    return new ZImage(image.image)
+    return image.image == null ? image : new ZImage(image.image)
 }
